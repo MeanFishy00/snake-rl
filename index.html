@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="game-title">
+        <p class="eyebrow">Classic arcade</p>
+        <h1 id="game-title">Snake</h1>
+        <p class="subtitle">Eat the apples, grow longer, and avoid running into yourself.</p>
+        <a class="ai-link" href="/train.html">Watch the AI train →</a>
+      </section>
+
+      <section class="game-card" aria-label="Snake game">
+        <div class="scoreboard" aria-live="polite">
+          <div class="score-box">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-box">
+            <span>Best</span>
+            <strong id="best-score">0</strong>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="game-canvas" width="600" height="600" aria-label="Snake board"></canvas>
+          <div id="overlay" class="overlay visible">
+            <div class="overlay-panel">
+              <h2 id="overlay-title">Ready?</h2>
+              <p id="overlay-text">Press Space or tap Start to play.</p>
+              <button id="start-button" type="button">Start game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-row">
+          <span>Move: Arrow keys / WASD</span>
+          <span>Pause: Space</span>
+        </div>
+
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button type="button" data-direction="up" aria-label="Move up">↑</button>
+          <button type="button" data-direction="left" aria-label="Move left">←</button>
+          <button type="button" data-direction="down" aria-label="Move down">↓</button>
+          <button type="button" data-direction="right" aria-label="Move right">→</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

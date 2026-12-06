@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake RL Training</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell training-shell">
+      <section class="hero training-hero" aria-labelledby="training-title">
+        <p class="eyebrow">Reinforcement learning</p>
+        <h1 id="training-title">Snake AI</h1>
+        <p class="subtitle">Watch a Double DQN agent learn to play Snake in real time.</p>
+      </section>
+
+      <div class="training-layout">
+        <section class="game-card training-board-card" aria-label="Live training board">
+          <div class="scoreboard training-scoreboard" aria-live="polite">
+            <div class="score-box">
+              <span>Apples</span>
+              <strong id="train-score">0</strong>
+            </div>
+            <div class="score-box">
+              <span>Best</span>
+              <strong id="train-best">0</strong>
+            </div>
+            <div class="score-box">
+              <span>Episodes</span>
+              <strong id="train-episodes">0</strong>
+            </div>
+            <div class="score-box">
+              <span>Epsilon</span>
+              <strong id="train-epsilon">100%</strong>
+            </div>
+          </div>
+
+          <div class="board-wrap training-board-wrap">
+            <canvas id="training-canvas" width="600" height="600" aria-label="RL Snake training board"></canvas>
+            <div id="training-overlay" class="overlay visible">
+              <div class="overlay-panel">
+                <h2 id="training-overlay-title">Connecting</h2>
+                <p id="training-overlay-text">Waiting for the training server.</p>
+                <button id="toggle-training" type="button" disabled>Start training</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="help-row">
+            <span id="connection-status">Disconnected</span>
+            <span id="last-event">Waiting for training data</span>
+          </div>
+        </section>
+
+        <aside class="training-sidebar" aria-label="Training controls and metrics">
+          <section class="training-panel">
+            <h2>Controls</h2>
+            <div class="training-actions">
+              <button id="sidebar-toggle" type="button" class="secondary-button" disabled>Start</button>
+              <button id="restart-episode" type="button" class="secondary-button" disabled>Restart episode</button>
+            </div>
+            <label class="speed-control" for="speed-slider">
+              <span>Training speed</span>
+              <strong><span id="speed-value">45</span> steps/s</strong>
+            </label>
+            <input id="speed-slider" type="range" min="1" max="1000" value="120" />
+            <p class="control-note">The browser shows about 20 frames per second while Python trains at the selected speed.</p>
+            <p class="control-note">Early exploration is guided toward apples with safe moves so the replay buffer contains useful examples; the neural network still learns through Double DQN.</p>
+            <a class="back-link" href="/">← Back to player mode</a>
+          </section>
+
+          <section class="training-panel">
+            <h2>Training metrics</h2>
+            <dl class="metric-list">
+              <div><dt>Total steps</dt><dd id="metric-steps">0</dd></div>
+              <div><dt>Average apples</dt><dd id="metric-average">0.00</dd></div>
+              <div><dt>Episode reward</dt><dd id="metric-reward">0.00</dd></div>
+              <div><dt>Replay memory</dt><dd id="metric-memory">0</dd></div>
+              <div><dt>Average loss</dt><dd id="metric-loss">—</dd></div>
+              <div><dt>Device</dt><dd id="metric-device">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="training-panel">
+            <h2>Learning curve</h2>
+            <canvas id="score-chart" aria-label="Recent episode scores"></canvas>
+            <p class="control-note">Apples per episode over the most recent 100 completed episodes.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script src="train.js"></script>
+  </body>
+</html>

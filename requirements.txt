@@ -1,0 +1,5 @@
+torch>=2.2
+numpy>=1.26
+aiohttp>=3.9
+websockets>=12
+pillow>=10
